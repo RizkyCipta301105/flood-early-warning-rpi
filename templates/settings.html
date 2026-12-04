@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+CiAgPGRlZnM+CiAgICA8bWFzayBpZD0id2MiPgogICAgICA8cmVjdCB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiIgZmlsbD0id2hpdGUiLz4KICAgICAgPHBhdGggZD0iTSA0NCAxNDYgUSA5MiAxMjIgMTI4IDE0NiBUIDIxMiAxNDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS13aWR0aD0iMTYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgICA8cGF0aCBkPSJNIDU4IDE4NCBRIDk4IDE2NCAxMjggMTg0IFQgMTk4IDE4NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIxNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8L21hc2s+CiAgPC9kZWZzPgogIDxwYXRoIGQ9Ik0gMTI4IDI0IEMgMTI4IDI0LCAyMDYgMTEyLCAyMDYgMTY0IEMgMjA2IDIwNywgMTcxIDIzNiwgMTI4IDIzNiBDIDg1IDIzNiwgNTAgMjA3LCA1MCAxNjQgQyA1MCAxMTIsIDEyOCAyNCwgMTI4IDI0IFoiIGZpbGw9IiMwZjRjNzUiIG1hc2s9InVybCgjd2MpIi8+CiAgPGNpcmNsZSBjeD0iMTI4IiBjeT0iOTgiIHI9IjEyIiBmaWxsPSIjZDk3NzA2Ii8+Cjwvc3ZnPg==">
+  <title>Pengaturan · Sistem Peringatan Dini Banjir</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f7f9; --surface: #ffffff; --surface-2: #f1f3f5;
+      --border: rgba(15, 23, 42, 0.08); --border-strong: rgba(15, 23, 42, 0.16);
+      --text: #111827; --text-2: #4b5563; --muted: #6b7280;
+      --accent: #0f4c75; --ok: #15803d; --err: #b91c1c;
+    }
+    [data-theme="dark"] {
+      --bg: #0e1116; --surface: #151921; --surface-2: #1c222d;
+      --border: rgba(248, 250, 252, 0.08); --border-strong: rgba(248, 250, 252, 0.16);
+      --text: #f3f4f6; --text-2: #9ca3af; --muted: #6b7280;
+      --accent: #38bdf8; --ok: #4ade80; --err: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+      font-size: 14px; background: var(--bg); color: var(--text);
+      min-height: 100vh; padding: 32px 16px;
+    }
+    .card {
+      max-width: 480px; margin: 0 auto; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+    }
+    .top-row {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;
+    }
+    .back {
+      display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+      color: var(--text-2); font-size: 13px; font-weight: 500;
+    }
+    .back:hover { color: var(--text); }
+    .brand-logo { width: 28px; height: 28px; object-fit: contain; }
+    h1 { margin: 0 0 4px; font-size: 18px; font-weight: 600; }
+    .sub { margin: 0 0 20px; font-size: 13px; color: var(--muted); }
+    .field { margin-bottom: 16px; }
+    label { display: block; font-size: 13px; font-weight: 500; color: var(--text-2); margin-bottom: 6px; }
+    input {
+      width: 100%; height: 40px; padding: 0 12px; font-size: 14px;
+      font-family: 'JetBrains Mono', monospace; color: var(--text);
+      background: var(--bg); border: 1px solid var(--border-strong);
+      border-radius: 8px; outline: none;
+    }
+    input:focus { border-color: var(--accent); }
+    .hint { font-size: 12px; color: var(--muted); margin-top: 6px; }
+    .actions { display: flex; gap: 12px; margin-top: 24px; }
+    button {
+      flex: 1; height: 40px; border-radius: 8px; font-family: inherit;
+      font-size: 13px; font-weight: 500; cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+    .btn-primary {
+      background: var(--text); color: var(--bg); border: 1px solid transparent;
+    }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-secondary {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border-strong);
+    }
+    .btn-secondary:hover { background: var(--surface-2); }
+    #msg { margin-top: 16px; font-size: 13px; font-weight: 500; min-height: 20px; }
+  </style>
+</head>
+<body>
+<div class="card">
+  <div class="top-row">
+    <a href="/" class="back">← Kembali ke dashboard</a>
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+CiAgPGRlZnM+CiAgICA8bWFzayBpZD0id2MiPgogICAgICA8cmVjdCB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiIgZmlsbD0id2hpdGUiLz4KICAgICAgPHBhdGggZD0iTSA0NCAxNDYgUSA5MiAxMjIgMTI4IDE0NiBUIDIxMiAxNDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS13aWR0aD0iMTYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgICA8cGF0aCBkPSJNIDU4IDE4NCBRIDk4IDE2NCAxMjggMTg0IFQgMTk4IDE4NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIxNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8L21hc2s+CiAgPC9kZWZzPgogIDxwYXRoIGQ9Ik0gMTI4IDI0IEMgMTI4IDI0LCAyMDYgMTEyLCAyMDYgMTY0IEMgMjA2IDIwNywgMTcxIDIzNiwgMTI4IDIzNiBDIDg1IDIzNiwgNTAgMjA3LCA1MCAxNjQgQyA1MCAxMTIsIDEyOCAyNCwgMTI4IDI0IFoiIGZpbGw9IiMwZjRjNzUiIG1hc2s9InVybCgjd2MpIi8+CiAgPGNpcmNsZSBjeD0iMTI4IiBjeT0iOTgiIHI9IjEyIiBmaWxsPSIjZDk3NzA2Ii8+Cjwvc3ZnPg==" alt="Logo" class="brand-logo">
+  </div>
+  <h1>Pengaturan ambang batas</h1>
+  <p class="sub">Perubahan disimpan ke SQLite dan langsung berlaku tanpa restart.</p>
+
+  <div class="field">
+    <label for="sensor">Tinggi sensor dari dasar wadah (cm)</label>
+    <input id="sensor" type="number" step="0.5" value="{{ cfg.tinggi_sensor_cm }}">
+    <div class="hint">Ukur jarak ujung HC-SR04 ke dasar wadah memakai penggaris.</div>
+  </div>
+
+  <div class="field">
+    <label for="waspada">Ambang status waspada (cm)</label>
+    <input id="waspada" type="number" step="0.5" value="{{ cfg.batas_waspada_cm }}">
+  </div>
+
+  <div class="field">
+    <label for="bahaya">Ambang status bahaya (cm)</label>
+    <input id="bahaya" type="number" step="0.5" value="{{ cfg.batas_bahaya_cm }}">
+    <div class="hint">Syarat: 0 &lt; Waspada &lt; Bahaya &lt; Tinggi sensor.</div>
+  </div>
+
+  <div class="actions">
+    <button class="btn-primary" onclick="simpan()">Simpan pengaturan</button>
+    <button class="btn-secondary" onclick="tesBuzzer()">Tes buzzer</button>
+  </div>
+  <div id="msg"></div>
+</div>
+
+<script>
+  const savedTheme = localStorage.getItem('flood-theme') || 'light';
+  document.documentElement.setAttribute('data-theme', savedTheme);
+
+  function tampil(pesan, ok) {
+    const el = document.getElementById('msg');
+    el.textContent = String(pesan || '').replace(/!/g, '');
+    el.style.color = ok ? 'var(--ok)' : 'var(--err)';
+  }
+  async function simpan() {
+    try {
+      const r = await fetch('/api/settings', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          tinggi_sensor_cm: document.getElementById('sensor').value,
+          batas_waspada_cm: document.getElementById('waspada').value,
+          batas_bahaya_cm: document.getElementById('bahaya').value,
+        })
+      });
+      const d = await r.json();
+      tampil(d.pesan, d.ok);
+    } catch (e) {
+      tampil('Gagal menghubungi server Raspberry Pi', false);
+    }
+  }
+  async function tesBuzzer() {
+    try {
+      const d = await (await fetch('/api/test-buzzer', { method: 'POST' })).json();
+      tampil(d.pesan, d.ok);
+    } catch (e) {
+      tampil('Gagal menghubungi server Raspberry Pi', false);
+    }
+  }
+</script>
+</body>
+</html>

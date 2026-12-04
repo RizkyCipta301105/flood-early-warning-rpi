@@ -1,3 +1,12 @@
+# === Flood Early Warning RPi: rahasia & data lokal (JANGAN di-push) ===
+config.py
+flood_data.db
+flood_data.db-journal
+*.log
+*.bak
+*.zip
+*.tar.gz
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]

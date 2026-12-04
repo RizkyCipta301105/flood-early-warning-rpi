@@ -1,0 +1,14 @@
+[Unit]
+Description=Sistem Peringatan Dini Banjir (RPi 4 + Flask + Telegram)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/flood-monitor
+ExecStart=/usr/bin/python3 /home/pi/flood-monitor/main.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

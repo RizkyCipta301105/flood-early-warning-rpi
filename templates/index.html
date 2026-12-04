@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+CiAgPGRlZnM+CiAgICA8bWFzayBpZD0id2MiPgogICAgICA8cmVjdCB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiIgZmlsbD0id2hpdGUiLz4KICAgICAgPHBhdGggZD0iTSA0NCAxNDYgUSA5MiAxMjIgMTI4IDE0NiBUIDIxMiAxNDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS13aWR0aD0iMTYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgICA8cGF0aCBkPSJNIDU4IDE4NCBRIDk4IDE2NCAxMjggMTg0IFQgMTk4IDE4NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIxNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8L21hc2s+CiAgPC9kZWZzPgogIDxwYXRoIGQ9Ik0gMTI4IDI0IEMgMTI4IDI0LCAyMDYgMTEyLCAyMDYgMTY0IEMgMjA2IDIwNywgMTcxIDIzNiwgMTI4IDIzNiBDIDg1IDIzNiwgNTAgMjA3LCA1MCAxNjQgQyA1MCAxMTIsIDEyOCAyNCwgMTI4IDI0IFoiIGZpbGw9IiMwZjRjNzUiIG1hc2s9InVybCgjd2MpIi8+CiAgPGNpcmNsZSBjeD0iMTI4IiBjeT0iOTgiIHI9IjEyIiBmaWxsPSIjZDk3NzA2Ii8+Cjwvc3ZnPg==">
+  <title>Sistem Peringatan Dini Banjir · Kelompok 3 PENS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-2: #f1f3f5;
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.14);
+      --text: #111827;
+      --text-2: #4b5563;
+      --muted: #6b7280;
+      --accent: #0f4c75;
+      --accent-soft: rgba(15, 76, 117, 0.09);
+
+      --aman: #15803d;
+      --aman-bg: rgba(21, 128, 61, 0.10);
+      --waspada: #b45309;
+      --waspada-bg: rgba(180, 83, 9, 0.11);
+      --bahaya: #b91c1c;
+      --bahaya-bg: rgba(185, 28, 28, 0.11);
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --grid-line: rgba(15, 23, 42, 0.06);
+      --chart-fill: rgba(15, 76, 117, 0.08);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0e1116;
+      --surface: #151921;
+      --surface-2: #1c222d;
+      --border: rgba(248, 250, 252, 0.08);
+      --border-strong: rgba(248, 250, 252, 0.15);
+      --text: #f3f4f6;
+      --text-2: #9ca3af;
+      --muted: #6b7280;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+
+      --aman: #4ade80;
+      --aman-bg: rgba(74, 222, 128, 0.12);
+      --waspada: #fbbf24;
+      --waspada-bg: rgba(251, 191, 36, 0.12);
+      --bahaya: #f87171;
+      --bahaya-bg: rgba(248, 113, 113, 0.14);
+
+      --shadow-sm: none;
+      --grid-line: rgba(248, 250, 252, 0.06);
+      --chart-fill: rgba(56, 189, 248, 0.10);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      background: var(--bg);
+      color: var(--text);
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+    .mono {
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Topbar (quiet chrome, 4px rhythm) */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo { width: 36px; height: 36px; object-fit: contain; flex-shrink: 0; }
+    .brand-title { font-size: 15px; font-weight: 600; color: var(--text); margin: 0; }
+    .brand-sub { font-size: 12px; font-weight: 400; color: var(--muted); display: block; }
+
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .live-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-2);
+      padding: 0 12px;
+      height: 36px;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--muted);
+    }
+    .live-indicator.ok { color: var(--aman); }
+    .live-indicator.ok .live-dot { background: var(--aman); }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+    .ctrl-btn:hover { background: var(--surface-2); border-color: var(--border-strong); }
+    .ctrl-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .ctrl-btn.icon-only { width: 36px; padding: 0; }
+    .ctrl-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Main Shell */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 24px 48px;
+      display: grid;
+      gap: 20px;
+    }
+
+    /* Hero Grid: 3D Digital Twin (primary visual moment) + Quiet Instrument Panel */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* 3D Digital Twin Card */
+    .twin-card {
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .twin-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .twin-title { margin: 0; font-size: 15px; font-weight: 600; color: var(--text); }
+    .twin-sub { font-size: 12px; color: var(--muted); display: block; margin-top: 2px; }
+
+    .seg {
+      display: inline-flex;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 10px;
+      gap: 2px;
+      border: 1px solid var(--border);
+    }
+    .seg button {
+      border: 0;
+      background: transparent;
+      color: var(--text-2);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+    .seg button.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .twin-controls { display: flex; align-items: center; gap: 8px; }
+    #twinViewport {
+      width: 100%;
+      height: 440px;
+      position: relative;
+      cursor: grab;
+      background: #0f172a;
+    }
+    #twinViewport:active { cursor: grabbing; }
+
+    .vp-hud {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      pointer-events: none;
+      gap: 12px;
+    }
+    .vp-chip {
+      background: rgba(14, 17, 22, 0.78);
+      color: #e5e7eb;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12px;
+      backdrop-filter: blur(6px);
+    }
+
+    /* Right Instrument Column */
+    .side-col { display: flex; flex-direction: column; gap: 16px; }
+
+    .status-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      border-top: 3px solid var(--aman);
+      transition: border-color 200ms ease;
+    }
+    .status-panel.AMAN { border-top-color: var(--aman); }
+    .status-panel.WASPADA { border-top-color: var(--waspada); }
+    .status-panel.BAHAYA { border-top-color: var(--bahaya); }
+
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .label-muted { font-size: 13px; color: var(--muted); font-weight: 500; }
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+    .status-tag.AMAN { background: var(--aman-bg); color: var(--aman); }
+    .status-tag.WASPADA { background: var(--waspada-bg); color: var(--waspada); }
+    .status-tag.BAHAYA { background: var(--bahaya-bg); color: var(--bahaya); }
+    .status-tag .sdot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+    .big-reading {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .big-num {
+      font-size: 56px;
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+    .big-unit { font-size: 20px; font-weight: 400; color: var(--muted); }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 4px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 4px;
+      transition: width 240ms ease, background-color 200ms ease;
+    }
+
+    .kv-list { display: grid; gap: 12px; }
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .kv-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .kv-row span { color: var(--text-2); }
+    .kv-row strong { font-weight: 500; color: var(--text); }
+
+    /* Compact System Health Strip */
+    .sys-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 640px) { .sys-grid { grid-template-columns: 1fr; } }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-label { font-size: 12px; color: var(--muted); }
+    .stat-value { font-size: 24px; font-weight: 500; color: var(--text); margin-top: 4px; }
+    .stat-meta { font-size: 12px; color: var(--text-2); margin-top: 2px; }
+
+    /* Lower Asymmetric Split: Wide Trend Chart + Alert History */
+    .lower-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 960px) { .lower-grid { grid-template-columns: 1fr; } }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .card-title { margin: 0; font-size: 15px; font-weight: 600; }
+    .card-sub { font-size: 12px; color: var(--muted); }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th {
+      text-align: left;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 8px 8px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 12px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover td { background: var(--surface-2); }
+    .empty { color: var(--muted); text-align: center; padding: 24px 0; }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+CiAgPGRlZnM+CiAgICA8bWFzayBpZD0id2MiPgogICAgICA8cmVjdCB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiIgZmlsbD0id2hpdGUiLz4KICAgICAgPHBhdGggZD0iTSA0NCAxNDYgUSA5MiAxMjIgMTI4IDE0NiBUIDIxMiAxNDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS13aWR0aD0iMTYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgICA8cGF0aCBkPSJNIDU4IDE4NCBRIDk4IDE2NCAxMjggMTg0IFQgMTk4IDE4NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIxNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8L21hc2s+CiAgPC9kZWZzPgogIDxwYXRoIGQ9Ik0gMTI4IDI0IEMgMTI4IDI0LCAyMDYgMTEyLCAyMDYgMTY0IEMgMjA2IDIwNywgMTcxIDIzNiwgMTI4IDIzNiBDIDg1IDIzNiwgNTAgMjA3LCA1MCAxNjQgQyA1MCAxMTIsIDEyOCAyNCwgMTI4IDI0IFoiIGZpbGw9IiMwZjRjNzUiIG1hc2s9InVybCgjd2MpIi8+CiAgPGNpcmNsZSBjeD0iMTI4IiBjeT0iOTgiIHI9IjEyIiBmaWxsPSIjZDk3NzA2Ii8+Cjwvc3ZnPg==" alt="Logo Monitor Banjir" class="brand-logo">
+      <div>
+        <h1 class="brand-title">Sistem Peringatan Dini Banjir</h1>
+        <span class="brand-sub">Raspberry Pi 4 · Kelompok 3 · PENS</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div id="connPill" class="live-indicator"><span class="live-dot"></span><span id="connText">Menghubungkan</span></div>
+      <button id="themeBtn" class="ctrl-btn icon-only" onclick="toggleTheme()" title="Ganti mode terang / gelap" aria-label="Ganti tema">
+        <svg id="iconSun" viewBox="0 0 24 24" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+        <svg id="iconMoon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+      <a href="/settings" class="ctrl-btn">
+        <svg viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>Pengaturan</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero-grid">
+    <!-- Primary Visual Moment: 3D Digital Twin -->
+    <div class="card twin-card">
+      <div class="twin-header">
+        <div>
+          <h2 class="twin-title">Digital twin 3D</h2>
+          <span class="twin-sub">Permukaan air virtual mengikuti pembacaan jarak HC-SR04 secara langsung</span>
+        </div>
+        <div class="twin-controls">
+          <div class="seg">
+            <button id="modeCityBtn" class="active" onclick="setTwinMode('city')">Banjir nyata</button>
+            <button id="modeLabBtn" onclick="setTwinMode('lab')">Maket alat</button>
+          </div>
+          <button id="xrayBtn" class="ctrl-btn" onclick="toggleXray()" style="display:none;height:32px;font-size:12px;">X-Ray</button>
+          <button class="ctrl-btn icon-only" onclick="resetCam()" title="Reset sudut kamera" style="width:32px;height:32px;">
+            <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="twinViewport">
+        <div class="vp-hud">
+          <div class="vp-chip">Geser untuk putar 360° · Scroll untuk zoom</div>
+          <div id="vpLiveChip" class="vp-chip mono">0.0 cm · Aman</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quiet Telemetry Instrument Column -->
+    <div class="side-col">
+      <div id="statusPanel" class="card status-panel AMAN">
+        <div class="status-row">
+          <span class="label-muted">Ketinggian air saat ini</span>
+          <span id="statusTag" class="status-tag AMAN"><span class="sdot"></span><span id="statusText">Aman</span></span>
+        </div>
+        <div class="big-reading">
+          <span id="tinggiVal" class="big-num mono">0.0</span>
+          <span class="big-unit">cm</span>
+        </div>
+        <div class="progress-track">
+          <div id="levelBar" class="progress-fill"></div>
+        </div>
+        <div class="kv-list">
+          <div class="kv-row"><span>Jarak sensor ke permukaan</span><strong class="mono"><span id="jarakVal">0.0</span> cm</strong></div>
+          <div class="kv-row"><span>Kapasitas terisi</span><strong id="persenVal" class="mono">0%</strong></div>
+          <div class="kv-row"><span>Pembaruan terakhir</span><strong id="waktuVal" class="mono">-</strong></div>
+        </div>
+      </div>
+
+      <div class="card" style="flex:1">
+        <div class="card-head" style="margin-bottom:12px">
+          <h2 class="card-title">Ambang kalibrasi</h2>
+          <span class="card-sub">SQLite</span>
+        </div>
+        <div class="kv-list">
+          <div class="kv-row"><span>Tinggi sensor dari dasar</span><strong id="cfgSensor" class="mono">25.0 cm</strong></div>
+          <div class="kv-row"><span>Batas waspada</span><strong id="cfgWaspada" class="mono">8.0 cm</strong></div>
+          <div class="kv-row"><span>Batas bahaya</span><strong id="cfgBahaya" class="mono">14.0 cm</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- System Health Row -->
+  <section class="sys-grid">
+    <div class="stat-card">
+      <div class="stat-label">Suhu CPU Raspberry Pi</div>
+      <div class="stat-value mono"><span id="cpuVal">-</span> °C</div>
+      <div class="stat-meta">Batas normal di bawah 70 °C</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Penggunaan memori RAM</div>
+      <div class="stat-value mono"><span id="ramVal">-</span> %</div>
+      <div class="stat-meta">Raspberry Pi 4 · 4 GB</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Durasi aktif layanan</div>
+      <div class="stat-value mono"><span id="upVal">-</span> mnt</div>
+      <div class="stat-meta">Service systemd berjalan</div>
+    </div>
+  </section>
+
+  <!-- Asymmetric Lower Grid: Wide Chart + Compact Alert Log -->
+  <section class="lower-grid">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">Tren ketinggian air</h2>
+          <span class="card-sub">Riwayat pembacaan sensor dalam sentimeter</span>
+        </div>
+        <div class="seg">
+          <button data-r="1h" class="active">1 jam</button>
+          <button data-r="24h">24 jam</button>
+          <button data-r="7d">7 hari</button>
+        </div>
+      </div>
+      <canvas id="levelChart" height="115"></canvas>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">Riwayat peringatan</h2>
+          <span class="card-sub">Tersimpan otomatis saat status naik</span>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th style="width:92px">Waktu</th><th style="width:96px">Status</th><th>Keterangan</th></tr>
+          </thead>
+          <tbody id="alertBody">
+            <tr><td colspan="3" class="empty">Memuat riwayat</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+
+<script>
+  // ============================================================
+  // 0. DARK / LIGHT THEME ENGINE (syncs CSS, Chart.js & Three.js)
+  // ============================================================
+  function getTheme() {
+    return document.documentElement.getAttribute('data-theme') || 'light';
+  }
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('flood-theme', theme);
+    document.getElementById('iconSun').style.display = (theme === 'dark') ? 'block' : 'none';
+    document.getElementById('iconMoon').style.display = (theme === 'light') ? 'block' : 'none';
+    updateChartTheme();
+    update3DAtmosphere();
+  }
+  window.toggleTheme = () => applyTheme(getTheme() === 'dark' ? 'light' : 'dark');
+
+  // ============================================================
+  // 1. UPGRADED THREE.JS 3D DIGITAL TWIN
+  // ============================================================
+  const vp = document.getElementById('twinViewport');
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xcbd5e1);
+  scene.fog = new THREE.FogExp2(0xcbd5e1, 0.011);
+
+  const camera = new THREE.PerspectiveCamera(40, vp.clientWidth / vp.clientHeight, 0.1, 300);
+  camera.position.set(19, 15.5, 27);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setSize(vp.clientWidth, vp.clientHeight);
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  vp.appendChild(renderer.domElement);
+
+  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.07;
+  controls.maxPolarAngle = Math.PI / 2.08;
+  controls.minDistance = 12;
+  controls.maxDistance = 62;
+  controls.target.set(0, 4.2, 0);
+
+  // Studio + Atmospheric Lighting
+  const hemiLight = new THREE.HemisphereLight(0xe0f2fe, 0x334155, 0.85);
+  scene.add(hemiLight);
+  const sunLight = new THREE.DirectionalLight(0xfffbeb, 1.25);
+  sunLight.position.set(22, 34, 18);
+  sunLight.castShadow = true;
+  sunLight.shadow.mapSize.set(1024, 1024);
+  sunLight.shadow.camera.left = -26; sunLight.shadow.camera.right = 26;
+  sunLight.shadow.camera.top = 26; sunLight.shadow.camera.bottom = -26;
+  scene.add(sunLight);
+
+  // ------------------------------------------------------------
+  // A. REALISTIC 3D RIVERSIDE FLOOD VILLAGE ("Banjir nyata")
+  // ------------------------------------------------------------
+  const cityGroup = new THREE.Group();
+  scene.add(cityGroup);
+
+  const BANK_H = 4.2;
+  const grassMat = new THREE.MeshStandardMaterial({ color: 0x4d7c0f, roughness: 0.92 });
+  const soilMat  = new THREE.MeshStandardMaterial({ color: 0x57534e, roughness: 0.95 });
+  const concMat  = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.78 });
+  const roadMat  = new THREE.MeshStandardMaterial({ color: 0x27272a, roughness: 0.85 });
+  const curbMat  = new THREE.MeshStandardMaterial({ color: 0xd4d4d8, roughness: 0.75 });
+
+  // Canal concrete bed & sloped embankment base
+  const canalBed = new THREE.Mesh(new THREE.BoxGeometry(11, 0.8, 34), soilMat);
+  canalBed.position.set(0, -0.4, 0);
+  canalBed.receiveShadow = true;
+  cityGroup.add(canalBed);
+
+  [-14.5, 14.5].forEach(bx => {
+    const bank = new THREE.Mesh(new THREE.BoxGeometry(18, BANK_H, 34), grassMat);
+    bank.position.set(bx, BANK_H / 2, 0);
+    bank.receiveShadow = true;
+    cityGroup.add(bank);
+
+    const wx = bx < 0 ? -5.35 : 5.35;
+    const wall = new THREE.Mesh(new THREE.BoxGeometry(0.65, BANK_H + 0.2, 34), concMat);
+    wall.position.set(wx, BANK_H / 2, 0);
+    wall.castShadow = true; wall.receiveShadow = true;
+    cityGroup.add(wall);
+
+    // Concrete coping cap on top of retaining wall
+    const cap = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.25, 34), curbMat);
+    cap.position.set(wx, BANK_H + 0.15, 0);
+    cityGroup.add(cap);
+  });
+
+  // Water-level elevation staff gauge painted on concrete wall (left side of canal)
+  const gaugeCanvas = document.createElement('canvas');
+  gaugeCanvas.width = 64; gaugeCanvas.height = 256;
+  const gCtx = gaugeCanvas.getContext('2d');
+  gCtx.fillStyle = '#f8fafc'; gCtx.fillRect(0, 0, 64, 256);
+  gCtx.fillStyle = '#dc2626'; gCtx.fillRect(0, 0, 64, 72);
+  gCtx.fillStyle = '#d97706'; gCtx.fillRect(0, 72, 64, 78);
+  gCtx.fillStyle = '#15803d'; gCtx.fillRect(0, 150, 64, 106);
+  gCtx.fillStyle = '#ffffff'; gCtx.font = 'bold 18px monospace'; gCtx.textAlign = 'center';
+  ['20', '14', '8', '0'].forEach((t, i) => gCtx.fillText(t, 32, 24 + i * 72));
+  const gaugeTex = new THREE.CanvasTexture(gaugeCanvas);
+  const staffGauge = new THREE.Mesh(new THREE.BoxGeometry(0.45, 7.2, 0.15), new THREE.MeshStandardMaterial({ map: gaugeTex }));
+  staffGauge.position.set(4.85, 3.6, 3.2);
+  staffGauge.rotation.y = -Math.PI / 2;
+  cityGroup.add(staffGauge);
+
+  // Asphalt street + sidewalks on right bank
+  const sidewalk = new THREE.Mesh(new THREE.BoxGeometry(6.6, 0.14, 34), curbMat);
+  sidewalk.position.set(9.1, BANK_H + 0.07, 0);
+  sidewalk.receiveShadow = true;
+  cityGroup.add(sidewalk);
+
+  const road = new THREE.Mesh(new THREE.BoxGeometry(5.0, 0.16, 34), roadMat);
+  road.position.set(9.1, BANK_H + 0.08, 0);
+  road.receiveShadow = true;
+  cityGroup.add(road);
+  for (let dz = -14; dz <= 14; dz += 3.8) {
+    const dash = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.18, 1.6), new THREE.MeshBasicMaterial({ color: 0xfde68a }));
+    dash.position.set(9.1, BANK_H + 0.09, dz);
+    cityGroup.add(dash);
+  }
+
+  // Detailed Houses with foundation, porch, overhanging gable/hip roof & warm windows
+  const houseWinMats = [];
+  function addHouse(x, z, rotY, wallHex, roofHex, sc = 1.0) {
+    const g = new THREE.Group();
+    const w = 5.4 * sc, h = 3.8 * sc, d = 4.6 * sc;
+
+    // Raised concrete plinth
+    const plinth = new THREE.Mesh(new THREE.BoxGeometry(w + 0.5, 0.45, d + 0.5), concMat);
+    plinth.position.y = 0.22;
+    g.add(plinth);
+
+    const body = new THREE.Mesh(
+      new THREE.BoxGeometry(w, h, d),
+      new THREE.MeshStandardMaterial({ color: wallHex, roughness: 0.72 })
+    );
+    body.position.y = 0.45 + h / 2;
+    body.castShadow = true; body.receiveShadow = true;
+    g.add(body);
+
+    const roof = new THREE.Mesh(
+      new THREE.ConeGeometry(w * 0.80, 2.35 * sc, 4),
+      new THREE.MeshStandardMaterial({ color: roofHex, roughness: 0.78 })
+    );
+    roof.rotation.y = Math.PI / 4;
+    roof.position.y = 0.45 + h + 1.12 * sc;
+    roof.castShadow = true;
+    g.add(roof);
+
+    // Door & awning
+    const door = new THREE.Mesh(new THREE.BoxGeometry(1.05 * sc, 2.05 * sc, 0.14), new THREE.MeshStandardMaterial({ color: 0x451a03, roughness: 0.7 }));
+    door.position.set(-1.1 * sc, 0.45 + 1.02 * sc, d / 2 + 0.04);
+    g.add(door);
+
+    const awning = new THREE.Mesh(new THREE.BoxGeometry(1.6 * sc, 0.14, 0.75 * sc), new THREE.MeshStandardMaterial({ color: roofHex }));
+    awning.position.set(-1.1 * sc, 0.45 + 2.25 * sc, d / 2 + 0.35 * sc);
+    awning.rotation.x = 0.22;
+    g.add(awning);
+
+    // Warm window
+    const wm = new THREE.MeshStandardMaterial({ color: 0xfef3c7, emissive: 0xf59e0b, emissiveIntensity: 0.35, roughness: 0.2 });
+    houseWinMats.push(wm);
+    const win = new THREE.Mesh(new THREE.BoxGeometry(1.65 * sc, 1.15 * sc, 0.14), wm);
+    win.position.set(1.05 * sc, 0.45 + 2.0 * sc, d / 2 + 0.04);
+    g.add(win);
+
+    g.position.set(x, BANK_H, z);
+    g.rotation.y = rotY;
+    cityGroup.add(g);
+  }
+  addHouse(-12.2, -8.8, Math.PI / 2, 0xf8fafc, 0x9a3412, 1.02);
+  addHouse(-12.2,  1.2, Math.PI / 2, 0xf5f5f4, 0x7c2d12, 0.96);
+  addHouse(-12.2, 10.4, Math.PI / 2, 0xe7e5e4, 0x9a3412, 1.04);
+  addHouse( 16.5, -7.2, -Math.PI / 2, 0xf8fafc, 0x7c2d12, 1.06);
+  addHouse( 16.5,  5.6, -Math.PI / 2, 0xf1f5f9, 0x9a3412, 1.0);
+
+  // Layered Natural Trees
+  function addTree(x, z, s = 1.0) {
+    const g = new THREE.Group();
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.2 * s, 0.3 * s, 2.0 * s, 8), new THREE.MeshStandardMaterial({ color: 0x5c3a21 }));
+    trunk.position.y = 1.0 * s;
+    g.add(trunk);
+    const foliageMat = new THREE.MeshStandardMaterial({ color: 0x166534, roughness: 0.85 });
+    [[2.4, 1.35], [3.5, 1.05], [4.4, 0.7]].forEach(([y, r]) => {
+      const c = new THREE.Mesh(new THREE.ConeGeometry(r * s, 1.7 * s, 9), foliageMat);
+      c.position.y = y * s;
+      c.castShadow = true;
+      g.add(c);
+    });
+    g.position.set(x, BANK_H, z);
+    cityGroup.add(g);
+  }
+  [[-7.8, -13.0, 1.0], [-7.8, 13.5, 0.9], [14.4, -13.2, 1.05], [14.8, 12.8, 0.95], [-18.5, -3.5, 1.1]].forEach(a => addTree(...a));
+
+  // Street Lamps along the road
+  const lampMats = [];
+  [-10.5, 0.5, 11.0].forEach(lz => {
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.12, 4.6, 8), new THREE.MeshStandardMaterial({ color: 0x334155 }));
+    post.position.set(6.2, BANK_H + 2.3, lz);
+    cityGroup.add(post);
+    const arm = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.1, 0.1), new THREE.MeshStandardMaterial({ color: 0x334155 }));
+    arm.position.set(6.7, BANK_H + 4.55, lz);
+    cityGroup.add(arm);
+    const bulbMat = new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xfbbf24, emissiveIntensity: 0.5 });
+    lampMats.push(bulbMat);
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.22, 12, 12), bulbMat);
+    bulb.position.set(7.2, BANK_H + 4.45, lz);
+    cityGroup.add(bulb);
+  });
+
+  // Detailed Sedan Car on Road
+  const carGroup = new THREE.Group();
+  const carPaint = new THREE.MeshStandardMaterial({ color: 0xbe123c, roughness: 0.3, metalness: 0.2 });
+  const cLower = new THREE.Mesh(new THREE.BoxGeometry(2.05, 0.72, 4.1), carPaint);
+  cLower.position.y = 0.65; cLower.castShadow = true;
+  carGroup.add(cLower);
+  const cCabin = new THREE.Mesh(new THREE.BoxGeometry(1.78, 0.66, 2.05), carPaint);
+  cCabin.position.set(0, 1.32, -0.15);
+  carGroup.add(cCabin);
+  const cGlass = new THREE.Mesh(new THREE.BoxGeometry(1.82, 0.45, 1.7), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.1, metalness: 0.5 }));
+  cGlass.position.set(0, 1.34, -0.15);
+  carGroup.add(cGlass);
+  const whMat = new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.8 });
+  [[-1.02, -1.25], [1.02, -1.25], [-1.02, 1.25], [1.02, 1.25]].forEach(([wx, wz]) => {
+    const wh = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.26, 16), whMat);
+    wh.rotation.z = Math.PI / 2; wh.position.set(wx, 0.38, wz);
+    carGroup.add(wh);
+  });
+  carGroup.position.set(9.1, BANK_H + 0.14, 5.2);
+  cityGroup.add(carGroup);
+
+  // Concrete Bridge + Guardrails + Ultrasonic Sensor Station
+  const bridgeDeck = new THREE.Mesh(new THREE.BoxGeometry(12.2, 0.5, 4.0), concMat);
+  bridgeDeck.position.set(0, BANK_H + 2.7, -2.5);
+  bridgeDeck.castShadow = true; bridgeDeck.receiveShadow = true;
+  cityGroup.add(bridgeDeck);
+  [-1.85, 1.85].forEach(rz => {
+    const rail = new THREE.Mesh(new THREE.BoxGeometry(12.2, 0.65, 0.18), curbMat);
+    rail.position.set(0, BANK_H + 3.25, -2.5 + rz);
+    cityGroup.add(rail);
+  });
+  [-5.35, 5.35].forEach(px => {
+    const pil = new THREE.Mesh(new THREE.BoxGeometry(0.75, 2.8, 3.8), concMat);
+    pil.position.set(px, BANK_H + 1.35, -2.5);
+    cityGroup.add(pil);
+  });
+  const sensorBox = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.48, 1.0), new THREE.MeshStandardMaterial({ color: 0x0f4c75, roughness: 0.4 }));
+  sensorBox.position.set(0, BANK_H + 2.28, -2.5);
+  cityGroup.add(sensorBox);
+
+  // Telemetry Beacon Pole on Bridge
+  const beaconPole = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.15, 3.8, 10), new THREE.MeshStandardMaterial({ color: 0x475569 }));
+  beaconPole.position.set(-4.8, BANK_H + 4.9, -2.5);
+  cityGroup.add(beaconPole);
+  const cityBeaconMat = new THREE.MeshStandardMaterial({ color: 0x22c55e, emissive: 0x22c55e, emissiveIntensity: 1.4 });
+  const cityBeacon = new THREE.Mesh(new THREE.SphereGeometry(0.46, 18, 18), cityBeaconMat);
+  cityBeacon.position.set(-4.8, BANK_H + 7.0, -2.5);
+  cityGroup.add(cityBeacon);
+
+  // Animated Subdivided 3D Floodwater Surface (real undulating waves!)
+  const waterSurfGeo = new THREE.PlaneGeometry(46, 33.6, 32, 24);
+  waterSurfGeo.rotateX(-Math.PI / 2);
+  const cityWaterSurfMat = new THREE.MeshStandardMaterial({
+    color: 0x0284c7, transparent: true, opacity: 0.84, roughness: 0.16, metalness: 0.15, side: THREE.DoubleSide
+  });
+  const cityWaterSurf = new THREE.Mesh(waterSurfGeo, cityWaterSurfMat);
+  cityWaterSurf.receiveShadow = true;
+  cityGroup.add(cityWaterSurf);
+
+  const cityWaterVolMat = new THREE.MeshStandardMaterial({ color: 0x0369a1, transparent: true, opacity: 0.62, roughness: 0.4 });
+  const cityWaterVol = new THREE.Mesh(new THREE.BoxGeometry(46, 1, 33.6), cityWaterVolMat);
+  cityGroup.add(cityWaterVol);
+
+  // Ultrasonic wave pulse under bridge
+  const cityPulseMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.7, side: THREE.DoubleSide });
+  const cityPulse = new THREE.Mesh(new THREE.RingGeometry(0.42, 0.66, 24), cityPulseMat);
+  cityPulse.rotation.x = Math.PI / 2;
+  cityPulse.position.set(0, BANK_H + 1.5, -2.5);
+  cityGroup.add(cityPulse);
+
+  // Realistic Thin Rain Streaks (LineSegments)
+  const RAIN_N = 220;
+  const rainVerts = new Float32Array(RAIN_N * 6);
+  const rainDrops = [];
+  for (let i = 0; i < RAIN_N; i++) {
+    const rx = (Math.random() - 0.5) * 44;
+    const ry = Math.random() * 24 + 2;
+    const rz = (Math.random() - 0.5) * 30;
+    rainDrops.push({ x: rx, y: ry, z: rz });
+  }
+  const rainGeo = new THREE.BufferGeometry();
+  rainGeo.setAttribute('position', new THREE.BufferAttribute(rainVerts, 3));
+  const rainMat = new THREE.LineBasicMaterial({ color: 0xdbeafe, transparent: true, opacity: 0 });
+  const rainLines = new THREE.LineSegments(rainGeo, rainMat);
+  cityGroup.add(rainLines);
+
+  // ------------------------------------------------------------
+  // B. 3D HARDWARE PROTOTYPE ("Maket alat")
+  // ------------------------------------------------------------
+  const labGroup = new THREE.Group();
+  labGroup.visible = false;
+  scene.add(labGroup);
+
+  const desk = new THREE.Mesh(new THREE.BoxGeometry(44, 0.8, 26), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.8 }));
+  desk.position.y = -0.4; desk.receiveShadow = true;
+  labGroup.add(desk);
+
+  const boxGroup = new THREE.Group();
+  boxGroup.position.set(-8.5, 0, 0);
+  labGroup.add(boxGroup);
+
+  const bShape = new THREE.Shape();
+  bShape.moveTo(-4.8, 0); bShape.lineTo(4.8, 0); bShape.lineTo(4.8, 3.0); bShape.lineTo(-4.8, 6.8); bShape.closePath();
+  const boxGeo = new THREE.ExtrudeGeometry(bShape, { depth: 12.2, bevelEnabled: true, bevelThickness: 0.22, bevelSize: 0.22, bevelSegments: 2 });
+  boxGeo.center(); boxGeo.rotateY(-Math.PI / 2);
+  const boxMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.5, metalness: 0.1, transparent: true, opacity: 1.0 });
+  const boxShell = new THREE.Mesh(boxGeo, boxMat);
+  boxShell.position.y = 3.4; boxShell.castShadow = true;
+  boxGroup.add(boxShell);
+
+  const rpiPcb = new THREE.Mesh(new THREE.BoxGeometry(8.2, 0.25, 5.4), new THREE.MeshStandardMaterial({ color: 0x15803d }));
+  rpiPcb.position.set(-1.2, 0.85, 0.4);
+  boxGroup.add(rpiPcb);
+
+  const panelGroup = new THREE.Group();
+  panelGroup.position.set(0, 5.1, 0.12);
+  panelGroup.rotation.x = Math.atan2(3.8, 9.6);
+  boxGroup.add(panelGroup);
+
+  const dispCanvas = document.createElement('canvas');
+  dispCanvas.width = 256; dispCanvas.height = 256;
+  const dCtx = dispCanvas.getContext('2d');
+  const dispTex = new THREE.CanvasTexture(dispCanvas);
+
+  const bezel = new THREE.Mesh(new THREE.BoxGeometry(4.8, 0.22, 4.2), new THREE.MeshStandardMaterial({ color: 0x090d16 }));
+  bezel.position.set(-1.3, 0.08, -0.65); panelGroup.add(bezel);
+  const screenMesh = new THREE.Mesh(new THREE.PlaneGeometry(4.3, 3.7), new THREE.MeshBasicMaterial({ map: dispTex }));
+  screenMesh.rotation.x = -Math.PI / 2; screenMesh.position.set(-1.3, 0.21, -0.65); panelGroup.add(screenMesh);
+
+  const ledHex = { AMAN: 0x22c55e, WASPADA: 0xfacc15, BAHAYA: 0xef4444 };
+  const ledMats = {};
+  [['AMAN', -2.5], ['WASPADA', -1.2], ['BAHAYA', 0.1]].forEach(([k, lx]) => {
+    const m = new THREE.MeshStandardMaterial({ color: ledHex[k], emissive: 0x000000, roughness: 0.2 });
+    const s = new THREE.Mesh(new THREE.SphereGeometry(0.42, 18, 18), m);
+    s.position.set(lx, 0.34, 2.35); panelGroup.add(s);
+    ledMats[k] = m;
+  });
+
+  const tankGroup = new THREE.Group();
+  tankGroup.position.set(8.5, 0, 0);
+  labGroup.add(tankGroup);
+  const TANK_H = 19;
+  const tankGlass = new THREE.Mesh(new THREE.BoxGeometry(13.2, TANK_H, 13.2), new THREE.MeshPhysicalMaterial({ color: 0xe0f2fe, transparent: true, opacity: 0.18, roughness: 0.08 }));
+  tankGlass.position.y = TANK_H / 2; tankGroup.add(tankGlass);
+  const tankEdges = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(13.2, TANK_H, 13.2)), new THREE.LineBasicMaterial({ color: 0x64748b }));
+  tankEdges.position.y = TANK_H / 2; tankGroup.add(tankEdges);
+
+  const labWaterMat = new THREE.MeshStandardMaterial({ color: 0x0ea5e9, transparent: true, opacity: 0.72, roughness: 0.16 });
+  const labWater = new THREE.Mesh(new THREE.BoxGeometry(12.6, 1, 12.6), labWaterMat);
+  tankGroup.add(labWater);
+
+  const labBridge = new THREE.Mesh(new THREE.BoxGeometry(14.4, 0.45, 3.4), new THREE.MeshStandardMaterial({ color: 0x334155 }));
+  labBridge.position.y = TANK_H + 0.22; tankGroup.add(labBridge);
+  const labSensor = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.4, 1.9), new THREE.MeshStandardMaterial({ color: 0x0f4c75 }));
+  labSensor.position.y = TANK_H - 0.18; tankGroup.add(labSensor);
+
+  const labCable = new THREE.Mesh(
+    new THREE.TubeGeometry(new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-2.4, 3.0, -0.8), new THREE.Vector3(0.4, 5.2, -1.0),
+      new THREE.Vector3(1.6, 18.8, -0.4), new THREE.Vector3(6.4, 19.2, 0),
+    ]), 28, 0.22, 8, false),
+    new THREE.MeshStandardMaterial({ color: 0x090d16 })
+  );
+  labGroup.add(labCable);
+
+  // ------------------------------------------------------------
+  // C. 3D STATE & ATMOSPHERE CONTROLLER
+  // ------------------------------------------------------------
+  let twinMode = 'city';
+  let targetCm = 4.0, smoothCm = 4.0;
+  let currentStatus = 'AMAN';
+  let xray = false;
+
+  function update3DAtmosphere() {
+    const isDark = (getTheme() === 'dark');
+    let skyHex = isDark ? 0x0e1624 : 0xdbeafe;
+    if (twinMode === 'lab') {
+      skyHex = isDark ? 0x0d1117 : 0xe2e8f0;
+    } else if (currentStatus === 'BAHAYA') {
+      skyHex = isDark ? 0x0b101a : 0x64748b;
+    } else if (currentStatus === 'WASPADA') {
+      skyHex = isDark ? 0x101827 : 0x94a3b8;
+    }
+    scene.background.setHex(skyHex);
+    scene.fog.color.setHex(skyHex);
+    sunLight.intensity = (currentStatus === 'BAHAYA') ? 0.65 : (isDark ? 0.85 : 1.25);
+    const nightGlow = (isDark || currentStatus === 'BAHAYA') ? 0.95 : 0.25;
+    houseWinMats.forEach(m => m.emissiveIntensity = nightGlow);
+    lampMats.forEach(m => m.emissiveIntensity = (isDark || currentStatus !== 'AMAN') ? 1.4 : 0.2);
+  }
+
+  window.setTwinMode = (mode) => {
+    twinMode = mode;
+    cityGroup.visible = (mode === 'city');
+    labGroup.visible = (mode === 'lab');
+    document.getElementById('modeCityBtn').classList.toggle('active', mode === 'city');
+    document.getElementById('modeLabBtn').classList.toggle('active', mode === 'lab');
+    document.getElementById('xrayBtn').style.display = (mode === 'lab') ? 'inline-flex' : 'none';
+    update3DAtmosphere();
+    resetCam();
+  };
+  window.toggleXray = () => {
+    xray = !xray;
+    boxMat.opacity = xray ? 0.26 : 1.0;
+  };
+  window.resetCam = () => {
+    if (twinMode === 'city') {
+      camera.position.set(19, 15.5, 27);
+      controls.target.set(0, 4.2, 0);
+    } else {
+      camera.position.set(8, 20, 36);
+      controls.target.set(0, 7.5, 0);
+    }
+  };
+
+  function updateTwinData(tinggiCm, jarakCm, status) {
+    targetCm = Math.max(0.2, Math.min(20, tinggiCm));
+    currentStatus = status;
+    update3DAtmosphere();
+
+    const labelSt = status === 'BAHAYA' ? 'Bahaya' : (status === 'WASPADA' ? 'Waspada' : 'Aman');
+    document.getElementById('vpLiveChip').textContent = `${tinggiCm.toFixed(1)} cm · ${labelSt}`;
+
+    // Update 3D lab TFT canvas
+    const bg = status === 'AMAN' ? '#15803d' : (status === 'WASPADA' ? '#b45309' : '#b91c1c');
+    dCtx.fillStyle = '#0f172a'; dCtx.fillRect(0, 0, 256, 256);
+    dCtx.fillStyle = bg; dCtx.fillRect(0, 0, 256, 62);
+    dCtx.fillStyle = '#fff'; dCtx.font = '600 24px sans-serif'; dCtx.textAlign = 'center';
+    dCtx.fillText(labelSt, 128, 40);
+    dCtx.font = '500 54px monospace';
+    dCtx.fillText(tinggiCm.toFixed(1) + ' cm', 128, 148);
+    dCtx.fillStyle = '#94a3b8'; dCtx.font = '18px monospace';
+    dCtx.fillText('Jarak ' + jarakCm.toFixed(1) + ' cm', 128, 212);
+    dispTex.needsUpdate = true;
+
+    Object.entries(ledMats).forEach(([k, m]) => {
+      m.emissive.setHex(k === status ? ledHex[k] : 0x000000);
+      m.emissiveIntensity = k === status ? 1.8 : 0;
+    });
+    labWaterMat.color.setHex(status === 'BAHAYA' ? 0xb91c1c : (status === 'WASPADA' ? 0xb45309 : 0x0284c7));
+  }
+
+  const clock = new THREE.Clock();
+  function animate3D() {
+    requestAnimationFrame(animate3D);
+    const t = clock.getElapsedTime();
+    smoothCm += (targetCm - smoothCm) * 0.14;
+
+    // 1) Animate City Floodwater with real vertex waves!
+    // BANK_H = 4.2 corresponds to ~9.5 cm; at 16 cm water overflows to y ~ 6.1 (submerging road & car!)
+    const baseY = Math.max(0.7, 0.55 + (smoothCm / 18.5) * 6.2);
+    const pos = waterSurfGeo.attributes.position;
+    const amp = currentStatus === 'BAHAYA' ? 0.14 : (currentStatus === 'WASPADA' ? 0.09 : 0.05);
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i), z = pos.getZ(i);
+      const wave = Math.sin(x * 0.45 + t * 2.2) * Math.cos(z * 0.35 + t * 1.8) * amp;
+      pos.setY(i, baseY + wave);
+    }
+    pos.needsUpdate = true;
+    waterSurfGeo.computeVertexNormals();
+    cityWaterVol.scale.y = baseY;
+    cityWaterVol.position.y = baseY / 2;
+
+    if (currentStatus === 'BAHAYA') {
+      cityWaterSurfMat.color.setHex(0x78350f);
+      cityWaterVolMat.color.setHex(0x451a03);
+      cityBeaconMat.color.setHex(0xef4444); cityBeaconMat.emissive.setHex(0xef4444);
+      cityBeaconMat.emissiveIntensity = (Math.sin(t * 9) > 0) ? 2.2 : 0.3;
+      rainMat.opacity = 0.72;
+    } else if (currentStatus === 'WASPADA') {
+      cityWaterSurfMat.color.setHex(0x92400e);
+      cityWaterVolMat.color.setHex(0x78350f);
+      cityBeaconMat.color.setHex(0xf59e0b); cityBeaconMat.emissive.setHex(0xf59e0b);
+      cityBeaconMat.emissiveIntensity = (Math.sin(t * 4.5) > 0) ? 1.8 : 0.3;
+      rainMat.opacity = 0.35;
+    } else {
+      cityWaterSurfMat.color.setHex(0x0284c7);
+      cityWaterVolMat.color.setHex(0x0369a1);
+      cityBeaconMat.color.setHex(0x22c55e); cityBeaconMat.emissive.setHex(0x22c55e);
+      cityBeaconMat.emissiveIntensity = 1.1;
+      rainMat.opacity = 0.0;
+    }
+
+    // Bridge ultrasonic pulse
+    const frac = (t * 0.9) % 1.0;
+    const cTop = BANK_H + 2.0;
+    cityPulse.position.y = cTop - frac * Math.max(0.4, cTop - baseY);
+    const sc = 0.55 + frac * 1.65;
+    cityPulse.scale.set(sc, sc, 1);
+    cityPulseMat.opacity = (1 - frac) * 0.7;
+
+    // Rain streaks
+    if (rainMat.opacity > 0.05) {
+      const arr = rainGeo.attributes.position.array;
+      const spd = currentStatus === 'BAHAYA' ? 0.62 : 0.36;
+      const streakLen = currentStatus === 'BAHAYA' ? 1.15 : 0.75;
+      for (let i = 0; i < RAIN_N; i++) {
+        const d = rainDrops[i];
+        d.y -= spd;
+        if (d.y < baseY) d.y = 22 + Math.random() * 4;
+        arr[i * 6] = d.x; arr[i * 6 + 1] = d.y; arr[i * 6 + 2] = d.z;
+        arr[i * 6 + 3] = d.x - 0.12; arr[i * 6 + 4] = d.y + streakLen; arr[i * 6 + 5] = d.z;
+      }
+      rainGeo.attributes.position.needsUpdate = true;
+    }
+
+    // 2) Lab tank water
+    const hLab = Math.max(0.2, (smoothCm / 20.0) * TANK_H);
+    labWater.scale.y = hLab;
+    labWater.position.y = hLab / 2;
+
+    controls.update();
+    renderer.render(scene, camera);
+  }
+  animate3D();
+
+  new ResizeObserver(() => {
+    const w = vp.clientWidth, h = vp.clientHeight;
+    if (w > 0 && h > 0) {
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    }
+  }).observe(vp);
+
+  // ============================================================
+  // 2. CHART.JS & LIVE API POLLING
+  // ============================================================
+  let rentangAktif = '1h';
+  const chart = new Chart(document.getElementById('levelChart'), {
+    type: 'line',
+    data: {
+      labels: [],
+      datasets: [{
+        label: 'Tinggi air (cm)',
+        data: [],
+        borderColor: '#0f4c75',
+        backgroundColor: 'rgba(15, 76, 117, 0.08)',
+        borderWidth: 2,
+        fill: true,
+        tension: 0.28,
+        pointRadius: 0,
+      }]
+    },
+    options: {
+      animation: false,
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: {
+          grid: { display: false },
+          ticks: { maxTicksLimit: 7, font: { family: 'JetBrains Mono', size: 11 }, color: '#6b7280' }
+        },
+        y: {
+          beginAtZero: true,
+          grid: { color: 'rgba(15, 23, 42, 0.06)' },
+          ticks: { font: { family: 'JetBrains Mono', size: 11 }, color: '#6b7280' }
+        }
+      }
+    }
+  });
+
+  function updateChartTheme() {
+    const cs = getComputedStyle(document.documentElement);
+    chart.data.datasets[0].borderColor = cs.getPropertyValue('--accent').trim();
+    chart.data.datasets[0].backgroundColor = cs.getPropertyValue('--chart-fill').trim();
+    chart.options.scales.y.grid.color = cs.getPropertyValue('--grid-line').trim();
+    const tickCol = cs.getPropertyValue('--muted').trim();
+    chart.options.scales.x.ticks.color = tickCol;
+    chart.options.scales.y.ticks.color = tickCol;
+    chart.update();
+  }
+
+  function cleanAlertText(str) {
+    return String(str || '').replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu, '').replace(/!/g, '').trim();
+  }
+
+  async function muatLive() {
+    try {
+      const res = await fetch('/api/latest');
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const d = await res.json();
+
+      document.getElementById('connPill').className = 'live-indicator ok';
+      document.getElementById('connText').textContent = 'Live';
+
+      const tinggi = Number(d.tinggi_cm);
+      const jarak = Number(d.jarak_cm);
+      const cfg = d.settings || {};
+      const st = d.status || 'AMAN';
+      const labelSt = st === 'BAHAYA' ? 'Bahaya' : (st === 'WASPADA' ? 'Waspada' : 'Aman');
+
+      document.getElementById('statusPanel').className = 'card status-panel ' + st;
+      document.getElementById('statusTag').className = 'status-tag ' + st;
+      document.getElementById('statusText').textContent = labelSt;
+      document.getElementById('tinggiVal').textContent = tinggi.toFixed(1);
+      document.getElementById('jarakVal').textContent = jarak.toFixed(1);
+      document.getElementById('waktuVal').textContent = d.waktu;
+      document.getElementById('cpuVal').textContent = d.system.cpu_temp ?? '-';
+      document.getElementById('ramVal').textContent = d.system.ram_percent;
+      document.getElementById('upVal').textContent = d.system.uptime_menit;
+
+      const maxH = Math.max(1, cfg.tinggi_sensor_cm || 25);
+      const pct = Math.min(100, Math.max(0, Math.round((tinggi / maxH) * 100)));
+      document.getElementById('persenVal').textContent = pct + '%';
+      const bar = document.getElementById('levelBar');
+      bar.style.width = pct + '%';
+      bar.style.backgroundColor = st === 'BAHAYA' ? 'var(--bahaya)' : (st === 'WASPADA' ? 'var(--waspada)' : 'var(--aman)');
+
+      document.getElementById('cfgSensor').textContent = (cfg.tinggi_sensor_cm ?? 25).toFixed(1) + ' cm';
+      document.getElementById('cfgWaspada').textContent = (cfg.batas_waspada_cm ?? 8).toFixed(1) + ' cm';
+      document.getElementById('cfgBahaya').textContent = (cfg.batas_bahaya_cm ?? 14).toFixed(1) + ' cm';
+
+      updateTwinData(tinggi, jarak, st);
+    } catch (e) {
+      document.getElementById('connPill').className = 'live-indicator';
+      document.getElementById('connText').textContent = 'Terputus';
+    }
+  }
+
+  async function muatGrafik(rentang = rentangAktif) {
+    rentangAktif = rentang;
+    document.querySelectorAll('button[data-r]').forEach(b =>
+      b.classList.toggle('active', b.dataset.r === rentang)
+    );
+    try {
+      const rows = await (await fetch('/api/history?range=' + rentang)).json();
+      const potong = rentang === '1h' ? [11, 16] : [5, 16];
+      chart.data.labels = rows.map(r => r.waktu.slice(potong[0], potong[1]));
+      chart.data.datasets[0].data = rows.map(r => r.tinggi_cm);
+      chart.update();
+    } catch (e) { console.warn(e); }
+  }
+
+  async function muatAlerts() {
+    try {
+      const rows = await (await fetch('/api/alerts')).json();
+      const body = document.getElementById('alertBody');
+      body.innerHTML = '';
+      if (!rows.length) {
+        body.innerHTML = '<tr><td colspan="3" class="empty">Belum ada catatan peringatan</td></tr>';
+        return;
+      }
+      rows.slice(0, 8).forEach(r => {
+        const tr = document.createElement('tr');
+        const tdT = document.createElement('td'); tdT.className = 'mono'; tdT.textContent = r.waktu.slice(11, 19);
+        const tdS = document.createElement('td');
+        const tag = document.createElement('span');
+        tag.className = 'status-tag ' + r.status;
+        tag.innerHTML = '<span class="sdot"></span>' + (r.status === 'BAHAYA' ? 'Bahaya' : (r.status === 'WASPADA' ? 'Waspada' : 'Aman'));
+        tdS.appendChild(tag);
+        const tdM = document.createElement('td'); tdM.textContent = cleanAlertText(r.pesan);
+        tr.append(tdT, tdS, tdM);
+        body.appendChild(tr);
+      });
+    } catch (e) { console.warn(e); }
+  }
+
+  document.querySelectorAll('button[data-r]').forEach(b =>
+    b.addEventListener('click', () => muatGrafik(b.dataset.r))
+  );
+
+  // Initialize theme (URL param ?theme=dark supported for quick testing)
+  const urlTheme = new URLSearchParams(location.search).get('theme');
+  applyTheme(urlTheme || localStorage.getItem('flood-theme') || 'light');
+
+  muatLive(); muatGrafik('1h'); muatAlerts();
+  setInterval(muatLive, 1500);
+  setInterval(() => muatGrafik(), 8000);
+  setInterval(muatAlerts, 10000);
+</script>
+</body>
+</html>
