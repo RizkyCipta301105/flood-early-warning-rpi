@@ -65,6 +65,10 @@ Hysteresis 1 cm: status turun dari BAHAYA hanya di bawah 13 cm, dan dari WASPADA
 
 ## Wiring
 
+![Diagram wiring breadboard ke header GPIO Raspberry Pi 4](docs/wiring.svg)
+
+Posisikan Pi dengan header GPIO di atas dan port USB/LAN di kanan, seperti di diagram. Baris atas berisi pin genap, baris bawah pin ganjil. Komponen di breadboard mengambil 5V dan GND dari rel breadboard (rel +5V dari Pin 2, rel GND dari Pin 34), sedangkan OLED dicolok langsung ke header.
+
 Nomor pin fisik pada header 40-pin. Kode memakai nomor GPIO (BCM).
 
 | Perangkat | Pin perangkat | Pin fisik | GPIO |
