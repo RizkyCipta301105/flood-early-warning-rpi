@@ -238,6 +238,15 @@ Kirim `{"mode": "REAL"}` untuk kembali membaca sensor asli. Notifikasi Telegram 
 - Akses dashboard dari internet lewat Cloudflare Tunnel, dengan halaman pengaturan dilindungi login.
 - Banyak titik pantau yang mengirim data lewat MQTT.
 
+## Tim
+
+Kelompok 3 · Mata Kuliah Teori IoT · D4 Teknologi Rekayasa Internet, PENS
+
+- Muhammad Rizky Cipta Saputra ([@RizkyCipta301105](https://github.com/RizkyCipta301105))
+<!-- Anggota lain: tambahkan namamu di bawah baris ini, ikuti CONTRIBUTING.md -->
+
+Mau ikut berkontribusi? Baca [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Lisensi
 
 [MIT](LICENSE) © 2026 Muhammad Rizky Cipta Saputra
