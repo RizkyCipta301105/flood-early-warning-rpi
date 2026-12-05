@@ -1,3 +1,5 @@
+"""Dashboard web Flask & REST API untuk Sistem Peringatan Dini Banjir (Raspberry Pi 4)."""
+
 import threading
 import time
 
