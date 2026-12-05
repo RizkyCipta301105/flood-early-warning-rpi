@@ -15,11 +15,47 @@ Project mata kuliah **Teori IoT**, D4 Teknologi Rekayasa Internet, Politeknik El
 - Riwayat pengukuran dan alert tersimpan di SQLite.
 - Berjalan otomatis saat Pi menyala lewat service systemd.
 
-## Preview Dashboard Web 3D
+## Dashboard Web & Visualisasi 3D
 
-![Preview Dashboard Web Digital Twin 3D](docs/dashboard-3d.png)
+Dashboard web dibangun dengan **Flask**, **Three.js** (`OrbitControls`), dan **Chart.js** untuk memantau ketinggian air secara *real-time* dari HP maupun laptop melalui `http://<ip-pi>:5000`.
 
-Dashboard web menampilkan visualisasi **Digital Twin 3D** berbasis Three.js yang bergerak secara *real-time* mengikuti pembacaan jarak sensor HC-SR04 (mendukung mode **Banjir nyata** dan **Maket alat**, rotasi 360°, serta zoom), lengkap dengan status ketinggian air, ambang kalibrasi, metrik Raspberry Pi, grafik tren Chart.js, dan riwayat peringatan.
+### Preview Status (AMAN · WASPADA · BAHAYA)
+
+Tampilan visualisasi **Digital Twin 3D**, warna indikator status, *progress bar*, dan efek cuaca berubah otomatis mengikuti ketinggian air dari sensor HC-SR04:
+
+#### 1. Status AMAN (`< 8 cm`)
+Langit cerah, air biru tenang berada di dalam saluran kanal, jalanan kering, dan badge status berwarna hijau.
+
+![Dashboard Web 3D — Status AMAN](docs/dashboard-aman.png)
+
+#### 2. Status WASPADA (`8–14 cm`)
+Langit mendung disertai hujan gerimis, air kecokelatan mulai meluap ke badan jalan, dan badge status berubah menjadi oranye.
+
+![Dashboard Web 3D — Status WASPADA](docs/dashboard-3d.png)
+
+#### 3. Status BAHAYA (`> 14 cm`)
+Hujan deras, genangan banjir tinggi merendam jalan hingga setengah bodi kendaraan, indikator beacon menyala merah, dan badge status berubah menjadi merah.
+
+![Dashboard Web 3D — Status BAHAYA](docs/dashboard-bahaya.png)
+
+### Fitur Dashboard Web
+
+- **Digital Twin 3D Interaktif (Three.js):**
+  - Mendukung 2 mode tampilan: **Banjir nyata** (simulasi kanal, jembatan, rumah, kendaraan, dan cuaca dinamis) serta **Maket alat** (visualisasi wadah & sensor ultrasonik).
+  - Kamera dapat diputar 360° (*drag*), diperbesar/diperkecil (*scroll zoom*), dan di-reset ke sudut awal.
+  - Ketinggian permukaan air virtual bergerak *real-time* mengikuti data `/api/latest` tiap 1,5 detik.
+- **Panel Status Live & Ambang Kalibrasi:**
+  - Menampilkan ketinggian air (`cm`), jarak sensor ke permukaan, persentase kapasitas wadah, waktu pembaruan terakhir, serta status koneksi `Live`.
+  - Menampilkan parameter kalibrasi aktif dari SQLite (`Tinggi sensor`, `Batas waspada`, `Batas bahaya`).
+- **Monitoring Sistem Raspberry Pi:**
+  - Memantau suhu CPU (`°C`), penggunaan memori RAM (`%`), dan durasi aktif layanan (*uptime* systemd).
+- **Grafik Tren Ketinggian Air (Chart.js):**
+  - Visualisasi histori pembacaan sensor dengan pilihan rentang waktu **1 jam**, **24 jam**, dan **7 hari**.
+- **Riwayat Peringatan (Alert Log):**
+  - Mencatat otomatis setiap perubahan status peringatan lengkap dengan waktu, badge status, dan keterangan.
+- **Halaman Pengaturan (`/settings`) & Tema Gelap/Terang:**
+  - Mengubah tinggi sensor dan ambang batas waspada/bahaya langsung dari browser (dengan validasi `0 < Waspada < Bahaya < Tinggi Sensor`) serta tombol **Tes Buzzer**.
+  - Mendukung pergantian tema **Light / Dark mode** yang tersimpan otomatis di browser.
 
 ## Arsitektur
 
