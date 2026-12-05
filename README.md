@@ -244,6 +244,7 @@ Kelompok 3 · Mata Kuliah Teori IoT · D4 Teknologi Rekayasa Internet, PENS
 
 - Muhammad Rizky Cipta Saputra ([@RizkyCipta301105](https://github.com/RizkyCipta301105))
 - Muhammad Abid Muhtarom ([@flowiee02](https://github.com/flowiee02))
+- Muhammad Farrel Setiawan ([@Zwannn](https://github.com/Zwannn))
 
 <!-- Anggota lain: tambahkan namamu di bawah baris ini, ikuti CONTRIBUTING.md -->
 
