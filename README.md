@@ -9,11 +9,17 @@ Project mata kuliah **Teori IoT**, D4 Teknologi Rekayasa Internet, Politeknik El
 - Pengukuran tinggi air tiap 2 detik, median dari 5 sampel agar stabil.
 - Tiga level status dengan *hysteresis* 1 cm supaya alarm tidak berkedip di garis batas.
 - Output lokal: 3 LED status, buzzer (pasif PWM atau aktif DC), layar OLED SH1106/SSD1306 (opsional LCD 16x2 atau TFT ST7789).
-- Dashboard web (Flask + Chart.js): status live, grafik 1 jam / 24 jam / 7 hari, suhu CPU dan RAM Pi, riwayat alert, halaman pengaturan ambang.
+- Dashboard web (Flask + Three.js + Chart.js): visualisasi **Digital Twin 3D** (*Banjir nyata* & *Maket alat*), status live, grafik 1 jam / 24 jam / 7 hari, suhu CPU dan RAM Pi, riwayat alert, mode gelap/terang, serta halaman pengaturan ambang.
 - Notifikasi Telegram ke satu atau banyak penerima, plus perintah bot (`/status`, `/tes`, `/id`, `/help`).
 - Mode simulasi T1/T2/T3 lewat API untuk demo tanpa air.
 - Riwayat pengukuran dan alert tersimpan di SQLite.
 - Berjalan otomatis saat Pi menyala lewat service systemd.
+
+## Preview Dashboard Web 3D
+
+![Preview Dashboard Web Digital Twin 3D](docs/dashboard-3d.png)
+
+Dashboard web menampilkan visualisasi **Digital Twin 3D** berbasis Three.js yang bergerak secara *real-time* mengikuti pembacaan jarak sensor HC-SR04 (mendukung mode **Banjir nyata** dan **Maket alat**, rotasi 360°, serta zoom), lengkap dengan status ketinggian air, ambang kalibrasi, metrik Raspberry Pi, grafik tren Chart.js, dan riwayat peringatan.
 
 ## Arsitektur
 
